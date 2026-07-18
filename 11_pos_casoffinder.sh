@@ -1,0 +1,36 @@
+#!/bin/bash
+set -euo pipefail
+
+CASOFFINDER="/home/jovyan/work/shared/cas-offinder/cas-offinder"
+INPUT_DIR="/home/jovyan/work/shared/FullProjectFolder/positiveControl/casoffinder_inputs"
+OUTPUT_DIR="/home/jovyan/work/shared/FullProjectFolder/positiveControl/casoffinder_outputs"
+LOG_DIR="/home/jovyan/work/shared/FullProjectFolder/positiveControl/casoffinder_logs"
+MAX_JOBS=$(nproc)
+
+mkdir -p "$OUTPUT_DIR" "$LOG_DIR"
+
+echo "=== Cas-OFFinder positive controls ==="
+job_count=0
+
+for input_file in "$INPUT_DIR"/pos_*.txt; do
+    name=$(basename "$input_file" .txt)
+    out_file="$OUTPUT_DIR/${name}.tsv"
+    log_file="$LOG_DIR/${name}.log"
+
+    if [[ -f "$out_file" ]]; then
+        echo "SKIP: $name"
+        continue
+    fi
+
+    echo "Avvio: $name"
+    "$CASOFFINDER" "$input_file" C "$out_file" > "$log_file" 2>&1 &
+
+    job_count=$((job_count + 1))
+    if (( job_count >= MAX_JOBS )); then
+        wait -n 2>/dev/null || wait
+        job_count=$((job_count - 1))
+    fi
+done
+
+wait
+echo "=== COMPLETATO ==="
