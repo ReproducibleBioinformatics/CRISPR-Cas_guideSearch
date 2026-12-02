@@ -26,7 +26,7 @@ This pipeline generates CasRx guide RNAs for all annotated human snoRNAs, evalua
 
 ### 1. Download files
 
-Download the following files from Zenodo: https://zenodo.org/records/21426907?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjUwZjNmYWEwLWM2MWQtNDM5MC04NTI0LTg0MzNhMDc1MWU4OCIsImRhdGEiOnt9LCJyYW5kb20iOiIwZTMxZTVmODllZGMwODYwMDZkMDRmZWY2YTkwODEzMyJ9.bGUoR1dIVKwDjMRUji9YMAUezry4dh0v9GxfXlpnRigqbPuK7xzrPT7mZcLFoviy1H11MJ7Ta7crt0AEnK6EbA
+Download the following files from Zenodo (record 21426907, https://zenodo.org/records/21426907 — available once the record is published):
 
 Place them all in the **same folder**:
 
