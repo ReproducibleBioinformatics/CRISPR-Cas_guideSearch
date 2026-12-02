@@ -1,0 +1,8 @@
+reference/
+offtarget/
+final_library/
+cas-offinder/
+*.tar.gz
+*.zip
+.ipynb_checkpoints/
+__pycache__/
